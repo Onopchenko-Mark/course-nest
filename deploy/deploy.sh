@@ -2,7 +2,7 @@
 # Runs on the server as the deploy user: deploys the CourseNest images tagged IMAGE_TAG (a commit
 # SHA from the Release workflow, or "latest"). The workflow copies this script, backup.sh and
 # compose.prod.yaml to /srv/lms, logs the server in to GHCR for the private images and runs it
-# over SSH. By hand (log in to ghcr.io first, see README.md), for example for a rollback:
+# over SSH. By hand (log in to ghcr.io first, see docs/DEPLOY.md), for example for a rollback:
 #
 #   bash /srv/lms/deploy/deploy.sh <commit-sha>
 #
@@ -15,7 +15,7 @@ tag=${1:?usage: deploy.sh IMAGE_TAG}
 [[ $tag =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "Invalid image tag: $tag" >&2; exit 1; }
 cd "$(dirname "$0")/.."
 
-[[ -f .env.prod ]] || { echo "$PWD/.env.prod is missing; see 'Deploy to production' in README.md" >&2; exit 1; }
+[[ -f .env.prod ]] || { echo "$PWD/.env.prod is missing; see 'One-time setup' in docs/DEPLOY.md" >&2; exit 1; }
 # The reverse proxy belongs to the server, not to CourseNest: it creates this network
 if ! docker network inspect proxy >/dev/null 2>&1; then
   echo "The Docker network 'proxy' does not exist, so the shared reverse proxy is not set up." >&2

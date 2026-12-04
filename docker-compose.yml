@@ -41,7 +41,7 @@ services:
       args:
         NEXT_PUBLIC_SERVER_URL: http://localhost:8080
         NEXT_PUBLIC_SOCKET_URL: http://localhost:8080
-        # `NEXT_PUBLIC_DEMO=true docker compose up --build` shows the demo sign-in buttons on the landing and login pages (see README)
+        # `NEXT_PUBLIC_DEMO=true docker compose up --build` shows the demo sign-in buttons on the landing and login pages (see docs/DEVELOPMENT.md)
         NEXT_PUBLIC_DEMO: ${NEXT_PUBLIC_DEMO:-false}
     ports:
       - 3000:3000
@@ -49,7 +49,7 @@ services:
       - backend
 
   # Optional code runner: `docker compose --profile runner up`, then install the runtimes once
-  # (see README). Needs x86-64 Linux with privileged containers (not Apple-silicon Macs).
+  # (see docs/DEVELOPMENT.md). Needs x86-64 Linux with privileged containers (not Apple-silicon Macs).
   piston:
     image: ghcr.io/engineer-man/piston@sha256:2f66b7456189c4d713aa986d98eccd0b6ee16d26c7ec5f21b30e942756fd127a
     profiles: [runner]

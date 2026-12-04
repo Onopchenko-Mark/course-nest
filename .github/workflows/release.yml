@@ -1,7 +1,7 @@
 # Builds both production images, pushes them to GHCR tagged with the commit SHA and "latest",
 # then deploys that SHA to the production server over SSH. It runs on every push to main (main
 # is protected, so that is a merged pull request), on a v* tag, or from the Actions tab. See
-# "Deploy to production" in README.md for the repository variables and the production
+# "One-time setup" in docs/DEPLOY.md for the repository variables and the production
 # environment's secrets it needs.
 name: Release
 
