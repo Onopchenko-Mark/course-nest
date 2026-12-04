@@ -1,7 +1,7 @@
 # Read-only Playwright smoke tests (e2e/) against a running deployment: the API health check, the
 # landing page and the demo student's and instructor's main pages. The schedule is the uptime check
 # (GitHub emails a failed scheduled run to whoever last changed the schedule); Release calls it after every
-# deploy. See "Smoke tests" in README.md.
+# deploy. See "Smoke tests" in docs/DEVELOPMENT.md.
 name: Smoke
 
 on:
