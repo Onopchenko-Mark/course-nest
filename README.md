@@ -117,13 +117,15 @@ Production is `compose.prod.yaml` on one AWS Lightsail VM behind nginx-proxy, wi
 
 ## Origin and my role
 
-CourseNest started in January 2025 as a team project for CSCC01 (Software Engineering) at the University of Toronto Scarborough; the repository keeps its original name, LMS. Five people committed to that version between January and April 2025. My commits in it are mostly frontend: the Next.js setup and shared components, course creation and editing, modules and files, the code editor and the first coding exercises.
+CourseNest started in January 2025 as LMS, a five-person team project for CSCC01 (Software Engineering) at the University of Toronto Scarborough. Between January and April 2025:
 
-<!-- TODO(author): name the teammates and credit what each of them built in the 2025 version. -->
+- **Mark Onopchenko (me):** the Next.js frontend setup, shared components and the first frontend tests, the course creation and editing pages, modules and file management, the code editor and the first coding exercises.
+- **Alex Yang:** the landing, login and sign-up pages, publishing, deleting and member lists for courses, the announcement and assignment pages, and the first Docker images and GitHub Actions. Their assignment and announcement components are still in use.
+- **Vincent Trung:** the first Express and MongoDB server with sessions, the course endpoints, profile pictures, the first real-time course document with live cursors and an active-editors list, and the student module and announcement pages, which are still in use.
+- **apilina:** the backend for announcements, modules and module files, assignments, submissions and grades.
+- **Manfred:** the first sign-up and login backend, persistent sessions, unit tests for the auth and course routes, and the Selenium integration tests.
 
-Since 29 November 2026 every commit is mine: access control and the security regression suite, quizzes, the gradebook, TAs, deadlines, Google sign-in, the demo, the rewritten document sync, the Piston runner, the test suites, CI/CD and the production deployment. `git blame` dates about three quarters of the lines on `main` to that work.
-
-<!-- TODO(author): confirm the two paragraphs above (they are derived from `git log` only) and add anything git cannot show, such as how the 2026 work was done. -->
+Since 29 November 2026 every commit is mine: access control and the security regression suite, quizzes, the gradebook, TAs, deadlines, Google sign-in, the demo, the rewritten document sync, the Piston runner, the test suites, CI/CD and the production deployment. `git blame` dates about three quarters of the lines on `main` to that work. The 2026 rebuild was done with AI coding agents under my direction, with every change reviewed, tested and gated by CI.
 
 ## License
 
