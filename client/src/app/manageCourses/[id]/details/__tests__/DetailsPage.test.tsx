@@ -82,6 +82,20 @@ describe("EditInfoPage dates", () => {
   });
 });
 
+describe("EditInfoPage prerequisites", () => {
+  const chips = () => screen.queryAllByTestId("adder-object").map((chip) => chip.textContent);
+
+  it("shows the stored prerequisites and saves additions and removals", async () => {
+    renderWith({ prerequisites: ["HTML", "CSS"] });
+    expect(chips()).toEqual(["HTML", "CSS"]);
+    fireEvent.change(screen.getByPlaceholderText("Prerequisite Name"), { target: { value: " React " } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getAllByTestId("remove-object-button")[0]);
+    expect(chips()).toEqual(["CSS", "React"]);
+    expect(await save()).toEqual(expect.objectContaining({ prerequisites: ["CSS", "React"] }));
+  });
+});
+
 describe("EditInfoPage for a demo account", () => {
   it("locks the visibility and says why", () => {
     (useAuth as jest.Mock).mockReturnValueOnce({ user: { demo: true } });
