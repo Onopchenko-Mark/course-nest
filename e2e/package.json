@@ -1,6 +1,8 @@
 {
-  "name": "e2e",
+  "name": "course-nest-e2e",
+  "description": "CourseNest Playwright smoke tests against a deployed site",
   "private": true,
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=24"
   },

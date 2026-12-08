@@ -1,6 +1,9 @@
 {
-  "name": "server",
+  "name": "course-nest-server",
   "version": "1.0.0",
+  "description": "CourseNest API and document sockets (Express, Mongoose, Socket.IO)",
+  "private": true,
+  "license": "UNLICENSED",
   "main": "src/index.js",
   "engines": {
     "node": ">=24"
@@ -21,10 +24,6 @@
     "demo:reset": "node scripts/demo.js reset"
   },
   "type": "module",
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "connect-mongo": "^5.1.0",
