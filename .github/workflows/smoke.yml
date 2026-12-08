@@ -5,8 +5,9 @@
 name: Smoke
 
 on:
-  # Every 30 minutes (off the top of the hour, when GitHub delays or drops scheduled runs), except
-  # 03:40 and 04:10 UTC: the nightly backup (03:30) and demo reset (04:00) run then
+  # Every 30 minutes as asked; GitHub runs schedules best-effort, so runs can be late or hours apart.
+  # Off the top of the hour (when GitHub delays or drops the most), and not at 03:40 and 04:10 UTC:
+  # the nightly backup (03:30) and demo reset (04:00) run then
   schedule:
     - cron: "10,40 0-2,5-23 * * *"
     - cron: "10 3 * * *"
