@@ -83,7 +83,7 @@ const ProfileModal = ({
             setProfilePicturePreview(null);
           }
         } else {
-          toast.error("Could not load profile information.");
+          await refreshUserProfile(); // The session ended: AuthProvider signs out and goes to log in
         }
       } catch (error) {
         if (error instanceof AxiosError) {
@@ -95,7 +95,7 @@ const ProfileModal = ({
     };
 
     fetchUserProfile();
-  }, []);
+  }, [refreshUserProfile]);
 
   const handleProfilePictureChange = (
     e: React.ChangeEvent<HTMLInputElement>

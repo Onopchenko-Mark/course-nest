@@ -33,12 +33,6 @@ describe("a refused request", () => {
     expect(toast.error).toHaveBeenCalledWith("refused");
   });
 
-  it("leaves the session check to AuthProvider", async () => {
-    await fail("/session");
-    expect(onSignedOut).not.toHaveBeenCalled();
-    expect(toast.error).not.toHaveBeenCalled();
-  });
-
   it("toasts other errors", async () => {
     await fail("courses/1/join", 403);
     expect(onSignedOut).not.toHaveBeenCalled();

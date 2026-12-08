@@ -20,8 +20,7 @@ api.interceptors.response.use(undefined, (error) => {
   const url = error.config?.url;
   if (error.response?.status === 401 && url !== "/signin") {
     error.signedOut = true;
-    // AuthProvider's own session check decides by page: public pages work signed out.
-    if (url !== "/session") onSignedOut();
+    onSignedOut();
   }
   return Promise.reject(error);
 });
