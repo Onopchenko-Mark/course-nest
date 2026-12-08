@@ -3,7 +3,8 @@
 
 services:
   mongo:
-    image: mongo:7
+    # Same image as CI and deploy/backup.sh
+    image: mongo:8.0.38@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
     # Loopback only: no auth; the backend uses the compose network.
     ports:
       - 127.0.0.1:27017:27017
