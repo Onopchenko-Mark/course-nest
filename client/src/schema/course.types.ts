@@ -16,8 +16,6 @@ export interface InitialCourseInfo {
   prerequisites: string[];
   visibility: "Public" | "Private";
 }
-// invitedStudents: string[];
-// invitedInstructors: string[];
 
 export type CourseRole = "instructor" | "ta" | "student" | null;
 

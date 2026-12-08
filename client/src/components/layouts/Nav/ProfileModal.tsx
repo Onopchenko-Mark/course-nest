@@ -225,10 +225,6 @@ const ProfileModal = ({
               onChange={(e) => setCurrentPasswordValue(e.target.value)}
             />
           )}
-
-          {/*<div className="label-sm text-lms-black-200 font-medium w-full text-right cursor-pointer underline underline-offset-1">
-              Change Password
-            </div> */}
         </div>
       </div>
     </Modal>

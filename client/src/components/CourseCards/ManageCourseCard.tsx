@@ -74,19 +74,13 @@ const ManageCourseCard = ({ course, onDelete }: CommonCardProps) => {
         )}
 
         {difficulty && <DetailsRow text={difficulty} icon="level" />}
-        {/* <DetailsRow
-            text={`${lessons} Lesson${lessons > 1 ? "s" : ""}`}
-            icon={"lessons"}
-          /> */}
         {course.status === "Published" && (
           <DetailsRow
             text={students.length ? plural(students.length, "student") : "No students"}
             icon="students"
           />
         )}
-        {/* <DetailsRow text={`${lessons} lessons`} icon="lessons" /> */}
         <DetailsRow text={price ? `$${price}` : "Free"} icon="price" />
-        {/* <DetailsRow text={duration} icon="duration" /> */}
       </div>
       {/* BUTTON SECTION */}
       <div className="mt-auto flex flex-wrap justify-between items-center gap-4 w-full">
