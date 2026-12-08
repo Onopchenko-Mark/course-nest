@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { OPEN_GRAPH } from "@/components/layouts/TitleLayout";
 import EmptyState from "@/components/EmptyState";
 import LinkButton from "@/components/Buttons/LinkButton";
 
 // No canonical or og:url: the root layout's "./" would name the missing address (or /_not-found)
-export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null }, openGraph: { url: null } };
+export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null }, openGraph: { ...OPEN_GRAPH, url: null } };
 
 // Any URL no route matches. The home page sends a signed-in visitor on to the dashboard.
 export default function NotFound() {
