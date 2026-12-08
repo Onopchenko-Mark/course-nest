@@ -147,7 +147,7 @@ describe("Privacy", () => {
 describe("NotFound", () => {
   it("says the page is missing and links back home", () => {
     render(<NotFound />);
-    expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Back to CourseNest/ })).toHaveAttribute("href", "/");
   });
 });

@@ -5,6 +5,8 @@ export type Art = "nest" | "eggs" | "bird";
 
 type EmptyStateProps = {
   title: string;
+  // h1 where the empty state is the whole page (styled as the default h3)
+  heading?: "h1" | "h3";
   text?: React.ReactNode;
   art?: Art;
   compact?: boolean; // a slot inside a section (a table, a list) instead of a whole page or tab
@@ -16,7 +18,7 @@ type EmptyStateProps = {
 export const emptyLink = "text-base font-medium tracking-wide text-lms-purple-600 underline-offset-4 hover:underline";
 
 // The dashed outline marks a slot that will be filled: the same frame, large or small, everywhere.
-const EmptyState = ({ title, text, art, compact = false, children, className = "" }: EmptyStateProps) => (
+const EmptyState = ({ title, heading: Heading = "h3", text, art, compact = false, children, className = "" }: EmptyStateProps) => (
   <section
     className={`flex w-full rounded-2xl border-2 border-dashed border-lms-purple-500/25 bg-white/40 ${
       compact ? "items-center gap-5 px-5 py-4 text-left" : "flex-col items-center gap-6 px-6 py-12 text-center"
@@ -24,7 +26,7 @@ const EmptyState = ({ title, text, art, compact = false, children, className = "
   >
     {art && <NestArt art={art} width={compact ? 76 : 168} />}
     <div className={`flex min-w-0 flex-col ${compact ? "gap-1" : "max-w-md items-center gap-2"}`}>
-      {compact ? <p className="label-bold">{title}</p> : <h3>{title}</h3>}
+      {compact ? <p className="label-bold">{title}</p> : <Heading className={Heading === "h1" ? "text-lg sm:text-xl" : undefined}>{title}</Heading>}
       {text && <p className={`font-inter tracking-wide text-lms-black-200 ${compact ? "text-sm" : "text-base"}`}>{text}</p>}
       {children && (
         <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${compact ? "pt-2" : "justify-center pt-4"}`}>{children}</div>

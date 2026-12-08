@@ -19,7 +19,7 @@ beforeEach(() => {
 
 const renderLoaded = async () => {
   render(<SignupForm />);
-  await screen.findByRole("heading", { name: "Create account" });
+  await screen.findByRole("heading", { level: 1, name: "Create account" });
 };
 
 describe("SignupForm", () => {
