@@ -22,7 +22,8 @@ jobs:
         working-directory: server
     services:
       mongo:
-        image: mongo:7
+        # Same image as docker-compose.yml and deploy/backup.sh
+        image: mongo:8.0.38@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
         ports:
           - 27017:27017
     env:
