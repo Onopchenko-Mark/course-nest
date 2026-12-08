@@ -37,13 +37,14 @@ describe("security headers", () => {
       .send({ username: "headers_user", email: "headers_user@test.com", password: "pw123456" });
     expect([res.status, res.headers["access-control-expose-headers"]]).to.deep.equal([201, "Content-Disposition"]);
     expect(res.headers["set-cookie"]?.[0]).to.match(/^lms\.sid=/);
-    expect((await a.get("/api/session").set("Origin", ORIGIN)).status).to.equal(200);
+    expect((await a.get("/api/session").set("Origin", ORIGIN)).body.user?.username).to.equal("headers_user");
   });
 
   it("refuses a state change from another origin but not a read", async () => {
     const evil = "https://evil.example";
     const res = await agent().post("/api/signup").set("Origin", evil).send({ username: "csrf_user", email: "csrf@test.com", password: "pw123456" });
     expect([res.status, res.body]).to.deep.equal([403, { message: "Cross-site request refused" }]);
-    expect((await agent().get("/api/session").set("Origin", evil)).status).to.equal(401);
+    const read = await agent().get("/api/session").set("Origin", evil);
+    expect([read.status, read.body]).to.deep.equal([200, { user: null }]);
   });
 });

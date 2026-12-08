@@ -69,11 +69,12 @@ export function signout(req, res, next) {
 
 export const getStatus = (req, res) => res.json({ authenticated: Boolean(req.session.user) });
 
-// The profile picture is inlined as a data URL (the client renders it directly). Its type is read
-// from the stored bytes, so older pictures get the right one whatever their file name.
+// Signed out is a normal answer here (user null), not an error, so a visitor's first page load
+// logs no failed request. The profile picture is inlined as a data URL (the client renders it
+// directly). Its type is read from the stored bytes, so older pictures get the right one.
 export async function getSession(req, res) {
   const user = req.session.user && (await UserModel.findById(req.session.user._id).select("+hash"));
-  if (!user) return res.status(401).json({ message: "Not signed in" });
+  if (!user) return res.json({ user: null });
   const picture = await readFile(new URL(user.profilePicture, PROFILES)).catch(() => null);
   const { _id, username, email, about } = user;
   const mime = picture && (await fileTypeFromBuffer(picture))?.mime;

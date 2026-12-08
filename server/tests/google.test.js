@@ -127,7 +127,7 @@ describe("Google login", () => {
     expect(location).to.equal(DASHBOARD);
     expect(await me(agent)).to.include({ _id, username: "gg_link", hasPassword: false, hasGoogle: true });
     expect((await UserModel.findById(_id).select("+hash")).hash).to.equal(undefined);
-    expect((await pw.get("/api/session")).status).to.equal(401);
+    expect(await me(pw)).to.equal(null);
     const old = await anon().post("/api/signin").send({ email: "gg_link@test.com", password: "pw123456" });
     expect([old.status, old.body.message]).to.deep.equal([401, "Invalid credentials"]);
     // The owner sets a password without knowing the old one, and keeps it on later Google sign-ins.
@@ -151,7 +151,7 @@ describe("Google login", () => {
     expect((await victim.patch("/api/users/me").send({ email: "gg_attacker@test.com" })).status).to.equal(403);
     const { agent } = await googleLogin({ sub: "g-attacker", email: "gg_attacker@test.com" });
     expect((await me(agent)).username).to.not.equal("gg_victim");
-    expect((await victim.get("/api/session")).status).to.equal(200);
+    expect((await me(victim)).username).to.equal("gg_victim");
     expect((await UserModel.findOne({ email: "gg_victim@test.com" })).googleId).to.equal(undefined);
   });
 
@@ -196,7 +196,7 @@ describe("Google login", () => {
     const { agent, location } = result;
     expect(location).to.equal(FAIL);
     expect(logged).to.have.lengthOf(1); // the duplicate email, not an expected rejection
-    expect((await agent.get("/api/session")).status).to.equal(401);
+    expect(await me(agent)).to.equal(null);
   });
 
   it("refuses a wrong or missing state, a wrong nonce and an unverified email silently, and logs a failed exchange", async () => {
@@ -210,7 +210,7 @@ describe("Google login", () => {
       for (const [claims, opts] of cases) {
         const { agent, location } = await googleLogin(claims, opts);
         expect(location).to.equal(FAIL);
-        expect((await agent.get("/api/session")).status).to.equal(401);
+        expect(await me(agent)).to.equal(null);
       }
       const noStart = await anon().get("/api/auth/google/callback?code=c&state=s").redirects(0);
       expect([noStart.status, noStart.headers.location]).to.deep.equal([302, FAIL]);

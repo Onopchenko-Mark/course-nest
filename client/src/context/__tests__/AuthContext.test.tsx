@@ -16,7 +16,8 @@ jest.mock("next/navigation", () => ({ useRouter: () => router, usePathname: () =
 jest.mock("@/utils/axiosInstance", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() }, setOnSignedOut: jest.fn() }));
 jest.mock("react-hot-toast", () => ({ __esModule: true, default: { error: jest.fn(), success: jest.fn() } }));
 
-const signedOut = Object.assign(new Error("Unauthorized"), { response: { status: 401, data: { message: "Not signed in" } } });
+// GET /session without a session: a normal answer with no user, not an error.
+const signedOut = { data: { user: null } };
 
 const Status = () => <p>{useAuth().loading ? "checking" : "done"}</p>;
 
@@ -25,7 +26,7 @@ const renderAt = async (path: string, session?: object) => {
   cleanup();
   pathname = path;
   if (session) (api.get as jest.Mock).mockResolvedValue({ data: session });
-  else (api.get as jest.Mock).mockRejectedValue(signedOut);
+  else (api.get as jest.Mock).mockResolvedValue(signedOut);
   render(<AuthProvider><Status /></AuthProvider>);
   await waitFor(() => expect(screen.getByText("done")).toBeInTheDocument());
 };
@@ -150,7 +151,7 @@ describe("AuthProvider across navigations", () => {
     loadings.length = 0;
     pathname = path;
     if (session) (api.get as jest.Mock).mockResolvedValue({ data: session });
-    else (api.get as jest.Mock).mockRejectedValue(signedOut);
+    else (api.get as jest.Mock).mockResolvedValue(signedOut);
     const view = render(tree());
     await waitFor(() => expect(screen.getByText("done")).toBeInTheDocument());
     return (to: string) => {
@@ -249,6 +250,14 @@ describe("AuthProvider across navigations", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
+  it("refreshUser signs out when the server reports no session", async () => {
+    await start("/dashboard", { user: { username: "sam" } });
+    (api.get as jest.Mock).mockResolvedValue(signedOut);
+    fireEvent.click(screen.getByText("refresh"));
+    expect(await screen.findByText("nobody")).toBeInTheDocument();
+    expect(push).toHaveBeenCalledWith("/login");
+  });
+
   it("completes the partial user that signing in returns", async () => {
     const SignIn = () => {
       const { user, login } = useAuth();
@@ -257,7 +266,7 @@ describe("AuthProvider across navigations", () => {
     cleanup();
     pathname = "/login";
     (api.get as jest.Mock)
-      .mockRejectedValueOnce(signedOut)
+      .mockResolvedValueOnce(signedOut)
       .mockResolvedValue({ data: { user: { username: "sam", profilePicture: "data:x" } } });
     (api.post as jest.Mock).mockResolvedValue({ data: { username: "sam", email: "sam@x.dev" } });
     render(<AuthProvider><SignIn /></AuthProvider>);
@@ -278,7 +287,7 @@ describe("AuthProvider with the login page", () => {
     (api.get as jest.Mock).mockImplementation((url: string) => {
       if (url === "/auth/providers") return Promise.resolve({ data: { google: false } });
       return (api.get as jest.Mock).mock.calls.filter(([u]) => u === "/session").length === 1
-        ? Promise.reject(signedOut)
+        ? Promise.resolve(signedOut)
         : new Promise((resolve) => (completeUser = resolve));
     });
     (api.post as jest.Mock).mockResolvedValue({ data: { username: "sam", email: "sam@x.dev" } });
@@ -302,7 +311,7 @@ describe("AuthProvider session hint", () => {
     expect(localStorage.getItem("lms.sessionHint")).toBeTruthy();
   });
 
-  it("forgets the session when the check fails", async () => {
+  it("forgets the session when the server reports none", async () => {
     localStorage.setItem("lms.sessionHint", String(Date.now()));
     document.documentElement.dataset.session = "1";
     await renderAt("/");
