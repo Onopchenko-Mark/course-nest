@@ -17,6 +17,14 @@ How CourseNest runs in production at https://coursenest.dev (API at https://api.
 
 CourseNest runs on one 2 GB Lightsail server shared with another app. The server itself (Docker, the `deploy` user, SSH hardening and a shared reverse proxy) is set up by the portfolio-server repository, not by this one: [nginx-proxy](https://github.com/nginx-proxy/nginx-proxy) on ports 80 and 443 routes each request by host name, and [acme-companion](https://github.com/nginx-proxy/acme-companion) obtains and renews Let's Encrypt certificates. The proxy creates the Docker network `proxy`; CourseNest is one app that joins it. Nothing is built on the server: GitHub Actions builds the images and the server pulls them.
 
+portfolio-server is a private companion repository, so its scripts are not public. Run once on a fresh Ubuntu 24.04 server (and once per app), it:
+
+- installs updates, daily unattended security upgrades, and Docker Engine with the compose plugin from Docker's apt repository, with container logs rotated (3 files of 10 MB);
+- adds a 2 GB swapfile when the server has none;
+- creates the `deploy` user (no password, in the `docker` group) and turns off SSH password and root logins;
+- starts nginx-proxy and acme-companion from `/srv/proxy`, which creates the `proxy` network;
+- gives each app a folder (`/srv/lms`, with `backups/` inside) and its own restricted deploy key in `deploy`'s `authorized_keys`, labelled with the app's name so it can be revoked alone.
+
 `compose.prod.yaml` runs `ghcr.io/onopchenko-mark/lms-backend` and `lms-frontend` at version `IMAGE_TAG`, plus Piston for the code runner; profile pictures live in the `profiles` volume and the database on MongoDB Atlas. Only the two app containers join the `proxy` network, and no container publishes a port. Every setting comes from `/srv/lms/.env.prod`; `.env.prod.example` explains each one. `NEXT_PUBLIC_*` values are compiled into the frontend bundle, so they are build arguments and a frontend image works only for the API host it was built with.
 
 ## How a release works
