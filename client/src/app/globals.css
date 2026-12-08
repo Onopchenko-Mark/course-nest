@@ -24,7 +24,6 @@
   --black-400: rgb(var(--black-400-rgb));
   --black-500: rgb(var(--black-500-rgb));
   --black-600: rgb(var(--black-600-rgb));
-  --success-green: #2fb359;
 
   /* DROP SHADOWS */
   --shadow-sm: 0px 2px 4px 0px rgba(104, 112, 192, 0.35);
