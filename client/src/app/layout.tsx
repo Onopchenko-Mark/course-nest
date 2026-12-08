@@ -6,7 +6,7 @@ import { Toaster } from "react-hot-toast";
 import Navigation from "@/components/layouts/Nav/Navigation";
 import { SESSION_HINT_SCRIPT } from "@/utils/sessionHint";
 import { SITE_URL } from "@/utils/siteUrl";
-import { TITLE_TEMPLATE } from "@/components/layouts/TitleLayout";
+import { OPEN_GRAPH, TITLE_TEMPLATE } from "@/components/layouts/TitleLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,15 +17,14 @@ const description =
 const title = "CourseNest - run a programming course in one place";
 
 // Pages set only a title; link previews use opengraph-image.png beside this file.
-// "./" is each page's own URL on SITE_URL.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: TITLE_TEMPLATE },
   description,
   applicationName: "CourseNest",
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: "CourseNest", url: "./", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary_large_image", description },
 };
 
 export default function RootLayout({
