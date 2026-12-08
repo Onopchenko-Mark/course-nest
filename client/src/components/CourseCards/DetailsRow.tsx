@@ -1,28 +1,19 @@
 import { FC, SVGProps } from "react";
-import {
-  FileBarChart,
-  CircleUserRound,
-  Gem,
-  Wallet,
-  Clock,
-  Layers2,
-} from "lucide-react";
+import { FileBarChart, CircleUserRound, Gem, Wallet } from "lucide-react";
 import TextHighlight from "../TextHighlight";
 
 type DetailsRowProps = {
   className?: string;
   text: string;
   highlightColor?: "green" | "yellow" | "red";
-  icon: "status" | "students" | "duration" | "level" | "price" | "lessons";
+  icon: "status" | "students" | "level" | "price";
 };
 
 const iconMap: Record<DetailsRowProps["icon"], FC<SVGProps<SVGSVGElement>>> = {
   status: FileBarChart,
   students: CircleUserRound,
-  duration: Clock,
   level: Gem,
   price: Wallet,
-  lessons: Layers2,
 };
 
 const DetailsRow = ({

@@ -13,12 +13,8 @@ import Input from "@/components/Inputs/Input";
 import { difficultyOptions, visibilityOptions } from "@/constants/options";
 
 const CreateCoursePage = () => {
-  // TODO: implement private invitations of students and TAs
-  // keep track of the current student being invited to the course
-  // const [student, setStudent] = useState<string>("");
-
-  // keep track of the current prerequisite being added to the course
   const [hasDates, setHasDates] = useState<boolean>(false);
+  // The prerequisite being typed, before it is added to the course
   const [prerequisite, setPrerequisite] = useState<string>("");
   const [course, setCourse] = useState<InitialCourseInfo>({
     title: "",
@@ -123,33 +119,6 @@ const CreateCoursePage = () => {
               value={course.difficulty}
               onChange={(e) => updateCourse("difficulty", e.target.value)}
             />
-            {/* <AdderInput
-              name={"students"}
-              label={"Invite Students"}
-              placeholder="Invitee Email"
-              className="w-full"
-              description={
-                "The selected students will receive an email notifying them that they are invited to this course as soon as it's published"
-              }
-              value={student}
-              onChange={(e) => setStudent(e.target.value)}
-              handleAddObject={() => {
-                if (student === "" || student in course.invitedStudents) return;
-                updateCourse("invitedStudents", [
-                  ...course.invitedStudents,
-                  student,
-                ]);
-                setStudent("");
-              }}
-              objects={course.invitedStudents}
-              handleRemoveObject={(student) => {
-                updateCourse(
-                  "invitedStudents",
-                  course.invitedStudents.filter((s) => s !== student)
-                );
-              }}
-            /> */}
-
             <div className="flex flex-col gap-2">
               <div className="flex gap-4 items-center justify-start">
                 <label htmlFor="hasDates" className="label-sm text-lms-black-600 font-semibold">

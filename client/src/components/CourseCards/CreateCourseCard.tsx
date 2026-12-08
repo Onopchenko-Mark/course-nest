@@ -50,8 +50,6 @@ const CreateCourseCard: React.FC<CreateCourseCardProps> = ({ course }) => {
                   }
                 />
               )}
-
-              {/* <DetailsRow text={duration} icon={"duration"} /> */}
             </div>
 
             {/* ENROL NOW BUTTON */}
