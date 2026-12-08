@@ -32,6 +32,9 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+// GET /session answers 200 with user null when signed out: only a user object signs in.
+const sessionUser = async (): Promise<User | null> => (await api.get("/session")).data?.user ?? null;
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,15 +47,39 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     pathRef.current = pathname;
   }, [pathname]);
 
+  // Sends a visitor without a session to log in, remembering the private page they were on.
+  const toLogin = useCallback(() => {
+    const path = pathRef.current;
+    if (isPrivatePath(path)) saveIntent({ path: path + window.location.search });
+    router.push("/login");
+  }, [router]);
+
+  // A page without a session: the landing page drops a pending intent, a private page sends the
+  // visitor to log in, and any other page (public, or an unknown URL's 404) works signed out.
+  const signedOutHere = useCallback(() => {
+    const path = pathRef.current;
+    if (path === "/") clearIntent();
+    else if (isPrivatePath(path)) toLogin();
+  }, [toLogin]);
+
+  // The session check's answer: a user, or null when signed out.
+  const applySession = useCallback(
+    (next: User | null) => {
+      setUser(next);
+      if (!next) signedOutHere();
+    },
+    [signedOutHere]
+  );
+
   // Reloads the signed-in user (after sign-in, or a profile save), without a loading state,
   // so protected pages are not swapped for the "Authorizing..." spinner.
   const refreshUser = useCallback(async () => {
     try {
-      setUser((await api.get("/session")).data.user);
+      applySession(await sessionUser());
     } catch (error) {
       handleAxiosError(error); // keep the user we have
     }
-  }, []);
+  }, [applySession]);
 
   const signup = async (username: string, email: string, password: string) => {
     setLoading(true);
@@ -103,34 +130,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setLoading(false);
   };
 
-  // Sends a visitor without a session to log in, remembering the private page they were on.
-  const toLogin = useCallback(() => {
-    const path = pathRef.current;
-    if (isPrivatePath(path)) saveIntent({ path: path + window.location.search });
-    router.push("/login");
-  }, [router]);
-
-  // A page without a session: the landing page drops a pending intent, a private page sends the
-  // visitor to log in, and any other page (public, or an unknown URL's 404) works signed out.
-  const signedOutHere = useCallback(() => {
-    const path = pathRef.current;
-    if (path === "/") clearIntent();
-    else if (isPrivatePath(path)) toLogin();
-  }, [toLogin]);
-
   // Check the session once, when the app loads (a page load or refresh). Client navigations
   // keep the user already known; a session that expires later is caught by the axios interceptor.
   useEffect(() => {
-    api
-      .get("/session")
-      .then((response) => setUser(response.data.user))
+    sessionUser()
+      .then(applySession)
       .catch((error) => {
-        if (error.response?.status === 401 || !isPrivatePath(pathRef.current)) signedOutHere();
+        if (!isPrivatePath(pathRef.current)) signedOutHere();
         else handleAxiosError(error);
         setUser(null);
       })
       .finally(() => setLoading(false));
-  }, [signedOutHere]);
+  }, [applySession, signedOutHere]);
 
   // Signed out, moving to another page applies that page's rule without asking the server again.
   // Only a real page change counts, so logging out does not remember the page it left.

@@ -431,7 +431,7 @@ describe("security regression", function () {
     rule("anon", "POST", "/api/signin", [400, 401], {
       note: " with email {$ne: null} (no session created)",
       body: { email: { $ne: null }, password: "pw123456" },
-      check: async (res, agent) => expect((await agent.get("/api/session")).status, "session").to.not.equal(200),
+      check: async (res, agent) => expect((await agent.get("/api/session")).body.user, "session").to.equal(null),
     });
   });
 

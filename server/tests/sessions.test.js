@@ -61,8 +61,8 @@ describe("sessions", () => {
     const old = pair(up);
     const signin = await agent.post("/api/signin").send({ email: `${up.body.username}@test.com`, password: "pw123456" });
     expect(pair(signin)).to.not.equal(old);
-    expect((await agent.get("/api/session")).status, "control: new sid works").to.equal(200);
-    expect((await sessionWith(server, old)).status).to.equal(401);
+    expect((await agent.get("/api/session")).body.user, "control: new sid works").to.be.an("object");
+    expect((await sessionWith(server, old)).body.user).to.equal(null);
   });
 
   it("sign-out destroys the session and clears the cookie", async () => {
@@ -71,7 +71,7 @@ describe("sessions", () => {
     const out = await agent.post("/api/signout").send({});
     expect(out.status).to.equal(200);
     expect(sidOf(out)).to.match(/^lms\.sid=;.*Expires=Thu, 01 Jan 1970/);
-    expect((await sessionWith(server, cookie)).status).to.equal(401);
+    expect((await sessionWith(server, cookie)).body.user).to.equal(null);
   });
 
   it("GET /api/signout is not a route and keeps the session", async () => {
@@ -79,7 +79,7 @@ describe("sessions", () => {
     const cookie = pair(await signup(agent));
     const res = await agent.get("/api/signout");
     expect([res.status, res.type]).to.deep.equal([404, "application/json"]);
-    expect((await sessionWith(server, cookie)).status).to.equal(200);
+    expect((await sessionWith(server, cookie)).body.user).to.be.an("object");
   });
 
   it("sign-out refuses anything but JSON (a form post) and keeps the session", async () => {
@@ -93,7 +93,7 @@ describe("sessions", () => {
       const res = await req;
       expect([res.status, res.body.message]).to.deep.equal([415, "Content-Type must be application/json"]);
       expect(sidOf(res)).to.equal(undefined);
-      expect((await sessionWith(server, cookie)).status).to.equal(200);
+      expect((await sessionWith(server, cookie)).body.user).to.be.an("object");
     }
   });
 

@@ -140,7 +140,7 @@ describe("auth middleware and user secrets", () => {
         const agent = request.agent(app);
         const res = await agent.post("/api/signin").send(body);
         expect([res.status, res.body.message]).to.deep.equal([400, "Invalid credentials"]);
-        expect(await status(agent.get("/api/session"))).to.equal(401);
+        expect((await agent.get("/api/session")).body).to.deep.equal({ user: null });
       }
     });
 
@@ -203,11 +203,12 @@ describe("auth middleware and user secrets", () => {
       expect(await status(other.post("/api/signin").send({ email: "auth_pwchange@test.com", password: "pw123456" }))).to.equal(200);
       for (const currentPassword of [undefined, "wrong"])
         expect(await status(agent.patch("/api/users/me").send({ password: "newpass99", currentPassword }))).to.equal(403);
-      expect(await status(other.get("/api/session")), "control: other session alive").to.equal(200);
+      const user = async (req) => (await req).body.user;
+      expect(await user(other.get("/api/session")), "control: other session alive").to.be.an("object");
       expect(await status(agent.patch("/api/users/me").send({ password: "newpass99", currentPassword: "pw123456" }))).to.equal(200);
-      expect(await status(agent.get("/api/session")), "own session kept").to.equal(200);
-      expect(await status(other.get("/api/session")), "other session ended").to.equal(401);
-      expect(await status(f.student.agent.get("/api/session")), "other users untouched").to.equal(200);
+      expect(await user(agent.get("/api/session")), "own session kept").to.be.an("object");
+      expect(await user(other.get("/api/session")), "other session ended").to.equal(null);
+      expect(await user(f.student.agent.get("/api/session")), "other users untouched").to.be.an("object");
       expect(await status(anon().post("/api/signin").send({ email: "auth_pwchange@test.com", password: "newpass99" }))).to.equal(200);
     });
 
@@ -426,7 +427,7 @@ describe("auth middleware and user secrets", () => {
     for (const n of [1, 2])
       it(`signout user${n}`, async () => {
         await signout(agents[n - 1]);
-        expect((await agents[n - 1].get("/api/session")).body.message).to.equal("Not signed in");
+        expect((await agents[n - 1].get("/api/session")).body).to.deep.equal({ user: null });
       });
     it("close agents", () => agents.forEach((agent) => agent.close()));
   });
