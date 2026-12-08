@@ -32,3 +32,7 @@ node_modules/
 .env
 .env.local
 .env.prod
+
+# Uploaded profile pictures (local runs and tests); only the default avatar is tracked
+server/images/profiles/*
+!server/images/profiles/defaultAvatar.png
