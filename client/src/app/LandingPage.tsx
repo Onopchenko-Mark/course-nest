@@ -22,7 +22,7 @@ const HIGHLIGHTS = [
   { Icon: Sheet, text: "Weighted gradebook with CSV export" },
 ];
 
-const GITHUB_URL = "https://github.com/Onopchenko-Mark/LMS";
+const GITHUB_URL = "https://github.com/Onopchenko-Mark/course-nest";
 
 const ROLES = [
   {

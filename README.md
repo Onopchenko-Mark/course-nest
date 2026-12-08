@@ -1,7 +1,7 @@
 # CourseNest
 
-[![Release](https://github.com/Onopchenko-Mark/LMS/actions/workflows/release.yml/badge.svg)](https://github.com/Onopchenko-Mark/LMS/actions/workflows/release.yml)
-[![Smoke](https://github.com/Onopchenko-Mark/LMS/actions/workflows/smoke.yml/badge.svg)](https://github.com/Onopchenko-Mark/LMS/actions/workflows/smoke.yml)
+[![Release](https://github.com/Onopchenko-Mark/course-nest/actions/workflows/release.yml/badge.svg)](https://github.com/Onopchenko-Mark/course-nest/actions/workflows/release.yml)
+[![Smoke](https://github.com/Onopchenko-Mark/course-nest/actions/workflows/smoke.yml/badge.svg)](https://github.com/Onopchenko-Mark/course-nest/actions/workflows/smoke.yml)
 
 A learning management system for programming courses. Instructors run courses with modules, assignments, quizzes and coding exercises checked against hidden tests; students hand in work and follow their grades and deadlines.
 
@@ -91,8 +91,8 @@ The browser calls the API directly with a session cookie. Everything goes throug
 You need Docker. No accounts or `.env` files are needed.
 
 ```sh
-git clone https://github.com/Onopchenko-Mark/LMS.git
-cd LMS
+git clone https://github.com/Onopchenko-Mark/course-nest.git
+cd course-nest
 docker compose up --build
 ```
 

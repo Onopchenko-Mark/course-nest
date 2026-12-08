@@ -66,6 +66,9 @@ if $runner; then
   compose exec -T -e PISTON_URL=$piston backend npm run --silent runner:install
 fi
 
-# Images that no container uses: older CourseNest versions (they stay on GHCR for rollbacks)
-docker image prune -af --filter "label=org.opencontainers.image.source=https://github.com/Onopchenko-Mark/LMS" >/dev/null
+# Images that no container uses: older CourseNest versions (they stay on GHCR for rollbacks).
+# Images built before the repository was renamed from LMS carry the old source label.
+for repo in course-nest LMS; do
+  docker image prune -af --filter "label=org.opencontainers.image.source=https://github.com/Onopchenko-Mark/$repo" >/dev/null
+done
 echo "Deployed $tag"
