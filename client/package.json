@@ -1,7 +1,9 @@
 {
-  "name": "frontend",
+  "name": "course-nest-client",
   "version": "0.1.0",
+  "description": "CourseNest web app (Next.js)",
   "private": true,
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=24"
   },
