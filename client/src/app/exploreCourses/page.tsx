@@ -17,7 +17,6 @@ const ExplorePage = () => {
   const [bufferSearch, setBufferSearch] = useState<string>("");
   const { courses, loadingCourses, failed, refetch } = useLoadCourses({ coursesType: "public" });
 
-  // TODO: replace with skeleton loading
   if (loadingCourses) return <LoadingSpinner text="Loading courses..." />;
 
   const all = Array.isArray(courses) ? courses : [];
