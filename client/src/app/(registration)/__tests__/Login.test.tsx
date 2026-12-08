@@ -58,7 +58,7 @@ describe("LoginPage", () => {
     await renderLoaded();
 
     expect(
-      screen.getByRole("heading", { name: /welcome back!/i })
+      screen.getByRole("heading", { level: 1, name: /welcome back!/i })
     ).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument();

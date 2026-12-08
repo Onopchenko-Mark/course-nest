@@ -55,7 +55,7 @@ export default function SignupForm() {
         onSubmit={handleSubmit}
         className="flex flex-col items-center justify-center h-full gap-12 w-[80vw] sm:w-80"
       >
-        <h3 className="w-full text-left">Create account</h3>
+        <h1 className="w-full text-left text-lg sm:text-xl">Create account</h1>
         <div className="flex flex-col gap-6 w-full">
           <Input
             type="text"

@@ -75,7 +75,7 @@ export default function LoginPage() {
         className="flex flex-col items-center justify-center h-full gap-12 w-[80vw] sm:w-80"
         data-testid="login-form"
       >
-        <h3 className="w-full text-left">Welcome Back!</h3>
+        <h1 className="w-full text-left text-lg sm:text-xl">Welcome Back!</h1>
         {googleFailed && (
           <p role="alert" className="w-full text-sm text-red-600">
             Google sign-in did not work. Please try again or log in with your

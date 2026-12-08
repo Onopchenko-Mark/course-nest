@@ -13,14 +13,19 @@ const inter = Inter({ subsets: ["latin"] });
 const description =
   "CourseNest is a learning management system for programming courses: modules, assignments, quizzes, a gradebook, live notes and coding exercises.";
 
-// Pages set only a title; link previews use opengraph-image.png beside this file
+// The home page's title: every other page sets its own (see TitleLayout.tsx)
+const title = "CourseNest - run a programming course in one place";
+
+// Pages set only a title; link previews use opengraph-image.png beside this file.
+// "./" is each page's own URL on SITE_URL.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "CourseNest", template: TITLE_TEMPLATE },
+  title: { default: title, template: TITLE_TEMPLATE },
   description,
   applicationName: "CourseNest",
-  openGraph: { type: "website", siteName: "CourseNest", title: "CourseNest", description },
-  twitter: { card: "summary_large_image", title: "CourseNest", description },
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "CourseNest", url: "./", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
