@@ -38,7 +38,7 @@ Only one release runs at a time, in the order they were started, so an older com
 
 ## Uptime check
 
-`.github/workflows/smoke.yml` runs the [smoke tests](DEVELOPMENT.md#smoke-tests) against production after every deploy (a failure marks the release red) and every 30 minutes, except during the nightly backup and demo reset. The scheduled run is the uptime check: GitHub emails a failed run to whoever last changed the schedule, and it pauses scheduled workflows after 60 days without activity in the repository (re-enable it under Actions > Smoke). On failure the run keeps the HTML report and traces as the `smoke-report` artifact.
+`.github/workflows/smoke.yml` runs the [smoke tests](DEVELOPMENT.md#smoke-tests) against production after every deploy (a failure marks the release red) and on a 30-minute schedule, except during the nightly backup and demo reset. GitHub runs schedules best-effort, so scheduled runs can be late or hours apart. The scheduled run is the uptime check: GitHub emails a failed run to whoever last changed the schedule, and it pauses scheduled workflows after 60 days without activity in the repository (re-enable it under Actions > Smoke). On failure the run keeps the HTML report and traces as the `smoke-report` artifact.
 
 ## One-time setup
 

@@ -65,7 +65,7 @@ flowchart TB
   api -.->|sign-in| google
   actions -->|push images| ghcr
   actions -->|deploy over SSH| vm
-  actions -.->|smoke tests every 30 min| proxy
+  actions -.->|smoke tests after deploys and on a schedule| proxy
   ghcr -.->|pull images| vm
 ```
 
@@ -80,7 +80,7 @@ The browser calls the API directly with a session cookie. Everything goes throug
 - **CI:** four jobs on every pull request (server, client, Docker builds, runner), with ESLint at zero warnings, `tsc` and the production build. `main` accepts only pull requests whose four jobs passed, administrators included.
 - **Supply chain:** a high or critical `npm audit` advisory in a production dependency fails CI. Every GitHub Action is pinned to a commit SHA, the Docker base images and Piston to a digest. Dependabot opens grouped updates weekly, and GitHub's CodeQL default setup scans the code.
 - **Release:** a merge to `main` reruns CI, builds both images, pushes them to GHCR and deploys over SSH with a pinned host key. The server pulls with the run's own short-lived token, so no registry credential stays on it, and the job fails unless every service comes up healthy.
-- **Operations:** Playwright smoke tests sign in to the demo after every deploy and every 30 minutes as the uptime check. A nightly job backs up the database and keeps the newest 7 archives; a storage guard refuses growth before the free database tier's hard cap.
+- **Operations:** Playwright smoke tests sign in to the demo after every deploy and, as the uptime check, on a 30-minute schedule that GitHub runs best-effort. A nightly job backs up the database and keeps the newest 7 archives; a storage guard refuses growth before the free database tier's hard cap.
 - **Browser security:** helmet on the API (`default-src 'none'`, `frame-ancestors 'none'`), a Content-Security-Policy on the frontend with no third-party script origin (Monaco is served by the app, not a CDN), and uploaded files served by their name's type, never the uploader's claim, with HTML and SVG download-only.
 - **Sessions and CSRF:** HttpOnly, SameSite=Lax cookies (Secure in production) with a new session id on every sign-in; state-changing requests from another Origin are refused. A password change signs out every other session and drops its sockets.
 - **Google sign-in:** `state` and `nonce` are checked against the session, the ID token's signature and audience are verified, and only verified emails are accepted.

@@ -111,7 +111,7 @@ npx playwright test                       # BASE_URL and API_URL default to http
 BASE_URL=https://coursenest.dev API_URL=https://api.coursenest.dev npx playwright test
 ```
 
-`.github/workflows/smoke.yml` runs them against production after every deploy and on a schedule; see [Uptime check](DEPLOY.md#uptime-check).
+`.github/workflows/smoke.yml` runs them against production after every deploy and on a 30-minute schedule that GitHub runs best-effort; see [Uptime check](DEPLOY.md#uptime-check).
 
 ## Continuous integration
 
