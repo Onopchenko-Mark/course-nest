@@ -5,7 +5,6 @@ const ch = (name: string) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
 
 export default {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -27,8 +26,6 @@ export default {
       height: { page: "calc(100dvh - var(--nav-h))" },
       minHeight: { page: "calc(100dvh - var(--nav-h))" },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
         lms: {
           white: ch("white"),
           purple: { 500: ch("purple-500"), 600: ch("purple-600") },
