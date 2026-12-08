@@ -121,7 +121,10 @@ jobs:
     needs: build
     if: github.event_name == 'push' || inputs.deploy
     runs-on: ubuntu-latest
-    environment: production
+    # The URL links each deployment to the live site; the fallback matches smoke.yml
+    environment:
+      name: production
+      url: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://coursenest.dev' }}
     # packages: read lets this job's token pull the private images, for this run only
     permissions:
       contents: read
