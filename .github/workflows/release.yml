@@ -28,7 +28,7 @@ permissions: {}
 
 env:
   REGISTRY: ghcr.io/onopchenko-mark
-  SOURCE: https://github.com/Onopchenko-Mark/LMS
+  SOURCE: https://github.com/Onopchenko-Mark/course-nest
 
 jobs:
   # Fails in seconds, before CI runs, when the frontend build variables are missing or malformed

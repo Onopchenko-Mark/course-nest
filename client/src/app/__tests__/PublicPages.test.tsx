@@ -34,7 +34,7 @@ describe("LandingPage", () => {
       expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     expect(screen.getByText("Loading courses...")).toBeInTheDocument();
     const footer = screen.getByRole("navigation", { name: "Footer" });
-    expect([...footer.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/privacy", "/login", "/signup", "https://github.com/Onopchenko-Mark/LMS"]);
+    expect([...footer.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/privacy", "/login", "/signup", "https://github.com/Onopchenko-Mark/course-nest"]);
     expect(screen.getByRole("link", { name: "CourseNest source code on GitHub" })).toBeInTheDocument();
     expect(replace).not.toHaveBeenCalled();
   });
